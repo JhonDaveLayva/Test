@@ -1,11 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <title>Jhon's Vault</title>
+  <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
-    <h1>hello world</h1>
+  <h1>Welcome to Your Digital Vault</h1>
+
+  <form action="/upload" method="POST" enctype="multipart/form-data">
+    <label>Title:</label><br>
+    <input type="text" name="title"><br>
+
+    <label>Upload File or Paste URL:</label><br>
+    <input type="file" name="file">
+    <input type="text" name="url" placeholder="https://..."><br>
+
+    <label>Description:</label><br>
+    <textarea name="description" rows="3" cols="40"></textarea><br>
+
+    <label>Tags (comma separated):</label><br>
+    <input type="text" name="tags" placeholder="tech, educational"><br>
+
+    <input type="submit" value="Upload">
+  </form>
+
+  <hr>
+
+  <h2>Latest Uploads</h2>
+    <ul>
+        {% for item in items %}
+            <li>
+                <strong>{{ item.title }}</strong><br>
+                <em>{{ item.description }}</em><br>
+                {% if item.url %}
+                    Link: <a href="{{ item.url }}" target="_blank">{{ item.url }}</a><br>
+                {% endif %}
+                {% if item.file %}
+                    File: <a href="/uploads/{{ item.file }}" target="_blank">{{ item.file }}</a><br>
+                {% endif %}
+                Tags: {{ item.tags | join(', ') }}
+                <hr>
+            </li>
+        {% endfor %}
+    </ul>  
 </body>
 </html>
